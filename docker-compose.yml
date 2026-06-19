@@ -1,0 +1,48 @@
+services:
+  factorio:
+    image: slymer29/gnp-factorio:latest
+    container_name: gnp-factorio
+    restart: unless-stopped
+    stop_grace_period: 30s
+
+    ports:
+      - "34197:34197/udp"
+
+    environment:
+      GNP_TZ: "Europe/Paris"
+      GNP_PUID: "1000"
+      GNP_PGID: "1000"
+
+      GNP_FACTORIO_VERSION: "stable"
+      GNP_FACTORIO_DOWNLOAD_URL: "https://www.factorio.com/get-download/stable/headless/linux64"
+      GNP_GAME_UPDATE: "true"
+
+      GNP_SERVER_NAME: "Mon serveur Factorio"
+      GNP_SERVER_DESCRIPTION: "Serveur Factorio propulsé par GameNodePanel"
+      GNP_SERVER_PASSWORD: ""
+      GNP_MAX_PLAYERS: "0"
+      GNP_GAME_PORT: "34197"
+
+      GNP_PUBLIC_SERVER: "false"
+      GNP_LAN_SERVER: "true"
+      GNP_REQUIRE_USER_VERIFICATION: "true"
+      GNP_FACTORIO_USERNAME: ""
+      GNP_FACTORIO_PASSWORD: ""
+      GNP_FACTORIO_TOKEN: ""
+
+      GNP_SAVE_NAME: "gnp-save"
+      GNP_AUTOSAVE_INTERVAL: "10"
+      GNP_AUTOSAVE_SLOTS: "5"
+      GNP_AUTO_PAUSE: "true"
+      GNP_ADMIN_USERS: ""
+      GNP_TAGS: "gnp,docker"
+      GNP_ALLOW_COMMANDS: "admins-only"
+      GNP_CONFIGURE_FILES: "true"
+      GNP_EXTRA_ARGS: ""
+
+    volumes:
+      - ./data/server:/opt/games/server
+      - ./data/config:/opt/games/config
+      - ./data/saves:/opt/games/saves
+      - ./data/mods:/opt/games/mods
+      - ./data/backups:/opt/games/backups
